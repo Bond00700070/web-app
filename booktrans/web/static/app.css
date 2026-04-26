@@ -1,0 +1,49 @@
+:root {
+  --bg: #fafafa; --panel: #fff; --fg: #1a1a1a; --muted: #6b7280;
+  --accent: #3b82f6; --border: #e5e7eb; --success: #10b981; --danger: #ef4444;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+       background: var(--bg); color: var(--fg); }
+header { padding: 24px; background: var(--panel); border-bottom: 1px solid var(--border); }
+header h1 { margin: 0 0 4px; color: var(--accent); font-size: 22px; }
+header .tagline { margin: 0; color: var(--muted); }
+main { max-width: 980px; margin: 24px auto; padding: 0 24px;
+       display: grid; gap: 32px; }
+section { background: var(--panel); border: 1px solid var(--border);
+          border-radius: 8px; padding: 20px; }
+section h2 { margin-top: 0; }
+form { display: grid; gap: 12px; max-width: 480px; }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+input, select {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--border);
+  border-radius: 4px; background: var(--bg); color: var(--fg);
+}
+button {
+  font: inherit; padding: 8px 14px; cursor: pointer;
+  background: var(--accent); color: #fff; border: 0; border-radius: 4px;
+}
+button.secondary { background: var(--panel); color: var(--fg);
+                   border: 1px solid var(--border); }
+button:hover { filter: brightness(0.95); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 8px 10px; text-align: left;
+         border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: normal; }
+.status-pending  { color: var(--muted); }
+.status-running  { color: var(--accent); font-weight: 600; }
+.status-done     { color: var(--success); font-weight: 600; }
+.status-failed   { color: var(--danger); font-weight: 600; }
+.status-cancelled { color: var(--muted); }
+.progress { background: var(--bg); border: 1px solid var(--border);
+            border-radius: 4px; height: 8px; width: 100%; overflow: hidden; }
+.progress > span { display: block; height: 100%; background: var(--accent); }
+#upload-log { background: var(--bg); padding: 8px; border-radius: 4px;
+              font-size: 12px; min-height: 1em; }
+.actions { display: flex; gap: 4px; }
+.actions a, .actions button {
+  font-size: 12px; padding: 4px 8px;
+}
+.actions a { text-decoration: none; color: var(--fg);
+             border: 1px solid var(--border); border-radius: 4px;
+             padding: 4px 8px; background: var(--panel); }

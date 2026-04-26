@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>booktrans</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <h1>booktrans</h1>
+    <p class="tagline">translate long documents — preserve formatting — resume on crash</p>
+  </header>
+
+  <main>
+    <section id="upload">
+      <h2>New translation</h2>
+      <form id="upload-form">
+        <label>file<input type="file" name="file" accept=".epub,.docx,.srt" required></label>
+        <label>target language
+          <input type="text" name="target_lang" placeholder="e.g. fr, French, español" required>
+        </label>
+        <label>source language (optional)
+          <input type="text" name="source_lang" placeholder="auto">
+        </label>
+        <label>provider
+          <select name="provider" id="provider">
+            <option value="openai">OpenAI</option>
+            <option value="gemini">Gemini</option>
+            <option value="mistral">Mistral</option>
+            <option value="ollama">Ollama (local)</option>
+          </select>
+        </label>
+        <label>model
+          <input type="text" name="model" id="model" placeholder="gpt-4o-mini" required>
+        </label>
+        <button type="submit">start translation</button>
+      </form>
+      <pre id="upload-log"></pre>
+    </section>
+
+    <section id="jobs">
+      <h2>Jobs</h2>
+      <button id="refresh">refresh</button>
+      <table>
+        <thead>
+          <tr><th>id</th><th>file</th><th>→</th><th>provider</th>
+              <th>status</th><th>progress</th><th>actions</th></tr>
+        </thead>
+        <tbody id="jobs-body"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
