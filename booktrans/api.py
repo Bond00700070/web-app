@@ -71,6 +71,9 @@ def create_app(settings: Optional[Settings] = None,
                 {"name": "ollama",
                  "available": True,
                  "default_model": "llama3.1:8b"},
+                {"name": "xai",
+                 "available": bool(s.xai_api_key) or bool(s.xai_base_url),
+                 "default_model": "grok-4.7"},
             ],
         }
 
@@ -198,6 +201,9 @@ def _default_translator_factory(s: Settings):
             kwargs["api_key"] = s.mistral_api_key
         elif provider == "ollama":
             kwargs["base_url"] = s.ollama_base_url
+        elif provider == "xai":
+            kwargs["api_key"] = s.xai_api_key
+            kwargs["base_url"] = s.xai_base_url
         return make_translator(provider, **kwargs)
     return make
 
