@@ -30,6 +30,10 @@ class Settings:
                                            _env("MISTRAL_API_KEY"))
     ollama_base_url: Optional[str] = field(default_factory=lambda:
                                            _env("OLLAMA_BASE_URL"))
+    xai_api_key: Optional[str] = field(default_factory=lambda:
+                                       _env("XAI_API_KEY"))
+    xai_base_url: Optional[str] = field(default_factory=lambda:
+                                        _env("XAI_BASE_URL"))
 
     def ensure(self) -> None:
         self.data_dir.mkdir(parents=True, exist_ok=True)
