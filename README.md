@@ -196,3 +196,33 @@ The `StubTranslator` exercises the same code paths.
 ## License
 
 MIT — see <code>LICENSE</code>.
+
+## Using Grok (xAI)
+
+booktrans already speaks to any OpenAI-compatible endpoint, and Grok now has its own
+provider name so the CLI and the web UI can pick it.
+
+```bash
+export XAI_API_KEY="..."           # create a key at console.x.ai
+python run.py translate book.epub --to ar --provider xai --model grok-4.7
+```
+
+Environment:
+
+- `XAI_API_KEY` — required.
+- `XAI_BASE_URL` — optional, defaults to `https://api.x.ai/v1`.
+
+Without the alias, the openai provider does the same job:
+
+```bash
+export OPENAI_API_KEY="$XAI_API_KEY"
+export OPENAI_BASE_URL="https://api.x.ai/v1"
+python run.py translate book.epub --to ar --provider openai --model grok-4.7
+```
+
+The xAI API is billed per token and has no free tier, so the key needs credits on
+console.x.ai before a job will run.
+
+> Status: the `xai` provider is wired in the code, but no translation in this
+> repository has been run against the live xAI API. No request has been made with a
+> real key here.
