@@ -82,6 +82,9 @@ def _build_translator(provider: str, model: str, settings: Settings):
         kwargs["api_key"] = settings.mistral_api_key
     elif provider == "ollama":
         kwargs["base_url"] = settings.ollama_base_url
+    elif provider == "xai":
+        kwargs["api_key"] = settings.xai_api_key
+        kwargs["base_url"] = settings.xai_base_url
     return make_translator(provider, **kwargs)
 
 
