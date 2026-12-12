@@ -4,12 +4,14 @@ from .openai import OpenAITranslator
 from .gemini import GeminiTranslator
 from .mistral import MistralTranslator
 from .ollama import OllamaTranslator
+from .xai import XaiTranslator
 from .stub import StubTranslator, EchoTranslator
 
 __all__ = [
     "Translator", "TranslationError", "build_prompt",
     "OpenAITranslator", "GeminiTranslator", "MistralTranslator",
     "OllamaTranslator",
+    "XaiTranslator",
     "StubTranslator", "EchoTranslator",
 ]
 
@@ -29,6 +31,9 @@ def make_translator(provider: str, *, model: str,
         return MistralTranslator(model=model, api_key=api_key, client=client)
     if p == "ollama":
         return OllamaTranslator(model=model, base_url=base_url, client=client)
+    if p == "xai":
+        return XaiTranslator(model=model, api_key=api_key,
+                             base_url=base_url, client=client)
     if p == "echo":
         return EchoTranslator()
     if p == "stub":
